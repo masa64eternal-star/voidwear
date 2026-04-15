@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOIDWEAR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body { letter-spacing: 0.03em; }
+    .fade { animation: fadeIn 1.2s ease forwards; opacity: 0; }
+    @keyframes fadeIn {
+      from {opacity:0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white font-sans">
+
+<!-- NAV -->
+<nav class="flex justify-between items-center p-6 border-b border-gray-800">
+  <h1 class="text-2xl font-bold tracking-widest">VOIDWEAR</h1>
+  <button onclick="openCart()" class="bg-white text-black px-5 py-2 rounded-full text-sm">
+    CART (<span id="cartCount">0</span>)
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="h-screen flex flex-col justify-center items-center text-center px-6 fade">
+  <h2 class="text-5xl md:text-7xl font-extrabold mb-6">BECOME UNKNOWN</h2>
+  <p class="text-gray-400 mb-6">DROP 002 — LIMITED TO 75</p>
+  <button onclick="addToCart()" class="bg-white text-black px-8 py-3 rounded-full">
+    ADD TO CART
+  </button>
+</section>
+
+<!-- PRODUCT -->
+<section class="p-10 grid md:grid-cols-2 gap-10 fade">
+  <img src="https://via.placeholder.com/600x700" class="rounded-2xl shadow-2xl">
+  
+  <div>
+    <h3 class="text-4xl mb-4 font-bold">VOID SET</h3>
+    <p class="text-gray-400 mb-6">Tech hoodie, Shadow Runner, mask.</p>
+
+    <p class="text-3xl font-bold mb-4">$240</p>
+
+    <button onclick="addToCart()" class="bg-white text-black px-6 py-3 rounded-full">
+      ADD TO CART
+    </button>
+  </div>
+</section>
+
+<!-- CART -->
+<div id="cart" class="fixed top-0 right-0 w-80 h-full bg-black border-l border-gray-800 p-6 transform translate-x-full transition">
+  <h3 class="text-xl mb-4">Your Cart</h3>
+  <p id="cartItems" class="text-gray-400 mb-4">Empty</p>
+
+  <!-- 🔥 PUT YOUR STRIPE LINK HERE -->
+  <a href="https://buy.stripe.com/YOUR-LINK-HERE" target="_blank"
+     class="block bg-white text-black py-3 text-center rounded-full">
+    Checkout
+  </a>
+</div>
+
+<!-- FEATURES -->
+<section class="grid md:grid-cols-3 text-center gap-6 px-10 py-16 border-t border-gray-800 fade">
+  <div>
+    <h4 class="font-bold mb-2">LIMITED</h4>
+    <p class="text-gray-500 text-sm">75 units worldwide</p>
+  </div>
+  <div>
+    <h4 class="font-bold mb-2">QUALITY</h4>
+    <p class="text-gray-500 text-sm">Premium materials</p>
+  </div>
+  <div>
+    <h4 class="font-bold mb-2">IDENTITY</h4>
+    <p class="text-gray-500 text-sm">Not for everyone</p>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="text-center py-16 text-gray-400 border-t border-gray-800 fade">
+  <p>"This is hard."</p>
+  <p>"Need this ASAP."</p>
+  <p>"When is restock?"</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="text-center py-10 border-t border-gray-800">
+  <p class="text-gray-500">© 2026 VOIDWEAR</p>
+</footer>
+
+<script>
+let count = 0;
+
+function addToCart(){
+  count++;
+  document.getElementById('cartCount').innerText = count;
+  document.getElementById('cartItems').innerText = `VOID SET x${count}`;
+}
+
+function openCart(){
+  document.getElementById('cart').style.transform = 'translateX(0)';
+}
+</script>
+
+</body>
+</html>
